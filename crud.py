@@ -10,6 +10,12 @@ from fastapi import HTTPException
 async def add_words_func(word:str):
     clean_word=word.strip().lower()
 
+    if not clean_word:
+        raise HTTPException(
+            status_code=400,
+            detail="Word cannot be empty"
+    )
+
     try:
         translation, article = await asyncio.gather(
             translate_word(clean_word),
