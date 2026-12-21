@@ -8,7 +8,7 @@ app=FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # позже можно заменить на точный домен вашего сайта на Vercel
+    allow_origins=["dansknu.online"],  
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

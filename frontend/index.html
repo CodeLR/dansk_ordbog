@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>DanskNu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf8f5;--card:#fff;--ink:#1d2430;--mute:#6b7280;--red:#c8102e;--line:#e8e3dc;--soft:#f3efe9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181f;--card:#1d232d;--ink:#eef1f5;--mute:#98a2b3;--red:#ef4b63;--line:#2c3441;--soft:#232a35}}
+:root[data-theme="dark"]{--bg:#14181f;--card:#1d232d;--ink:#eef1f5;--mute:#98a2b3;--red:#ef4b63;--line:#2c3441;--soft:#232a35}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:760px;margin:auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.5px;color:var(--ink);text-decoration:none}
+.logo b{color:var(--red)}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{white-space:nowrap;padding:8px 12px;border-radius:999px;color:var(--mute);text-decoration:none;font-size:14px;font-weight:600}
+nav a.on{background:var(--red);color:#fff}
+main{max-width:760px;margin:auto;padding:16px}
+.view{display:none}.view.on{display:block}
+.hero{border-radius:22px;overflow:hidden;position:relative;background:#cfe3ee;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.hero svg{display:block;width:100%;height:auto}
+.hero .txt{position:absolute;left:0;right:0;top:0;padding:22px 20px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.hero h1{margin:0;font-size:34px;letter-spacing:-1px}
+.hero p{margin:6px 0 0;font-size:15px;max-width:320px}
+.menu{display:grid;gap:12px;margin-top:16px}
+.tile{display:flex;align-items:center;gap:14px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;text-decoration:none;color:var(--ink)}
+.tile i{font-style:normal;font-size:26px;width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center}
+.tile strong{display:block;font-size:17px}.tile span{color:var(--mute);font-size:14px}
+h2{margin:8px 0 14px;font-size:24px;letter-spacing:-.5px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.row{display:grid;grid-template-columns:1fr 1fr 44px;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row.h{background:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:700}
+.da{font-weight:700;font-size:17px}.ru{color:var(--mute)}
+.sp{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--red);font-size:17px;cursor:pointer}
+.sp:active{transform:scale(.92)}
+.sp:disabled{opacity:.35}
+.seg{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:14px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;padding:10px 6px;border-radius:10px;font:600 14px system-ui,sans-serif;color:var(--mute);cursor:pointer}
+.seg button.on{background:var(--card);color:var(--red);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--mute);font-size:14px}
+.top .btn{padding:8px 14px;font-size:13px}
+.row input{margin:0;padding:9px 10px;font-size:16px}
+.row.ok{background:rgba(46,160,90,.12)}
+.row.ok input{border-color:#2ea05a;color:#2ea05a;font-weight:600}
+.row input.bad{border-color:var(--red);animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.pager{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--mute);font-size:14px}
+.btn{border:0;border-radius:12px;padding:12px 18px;font:600 15px system-ui,sans-serif;cursor:pointer;background:var(--red);color:#fff}
+.btn.g{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4}
+form{display:grid;gap:12px;padding:16px}
+label{font-size:13px;font-weight:600;color:var(--mute)}
+input{width:100%;margin-top:4px;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}
+input:focus{outline:2px solid var(--red);outline-offset:1px}
+.note{color:var(--mute);font-size:13px;margin:10px 2px}
+.scene{perspective:900px;margin:6px 0 16px}
+.flip{position:relative;height:260px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flip.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.08);padding:16px;text-align:center}
+.face.back{transform:rotateY(180deg);background:var(--red);color:#fff;border:0}
+.face .w{font-size:38px;font-weight:800;letter-spacing:-1px}
+.face small{color:var(--mute)}.face.back small{color:#ffd9de}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.count{text-align:center;color:var(--mute);font-size:14px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="#home">Dansk<b>Nu</b></a>
+<nav>
+<a href="#add" data-v="add">Добавить слово</a>
+<a href="#words" data-v="words">Учить слова</a>
+<a href="#cards" data-v="cards">Карточки</a>
+</nav></div></header>
+
+<main>
+<section class="view" id="v-home">
+<div class="hero">
+<svg id="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Нюхавн, Копенгаген"></svg>
+<div class="txt"><h1>Hej, København!</h1><p>Учи датский шаг за шагом — слово за словом.</p></div>
+</div>
+<div class="menu">
+<a class="tile" href="#add"><i>➕</i><div><strong>Добавить слово</strong><span>Своё слово и перевод</span></div></a>
+<a class="tile" href="#words"><i>📋</i><div><strong>Учить слова</strong><span>Таблица из 25 слов с озвучкой</span></div></a>
+<a class="tile" href="#cards"><i>🃏</i><div><strong>Карточки</strong><span>Переворачивай и запоминай</span></div></a>
+</div>
+</section>
+
+<section class="view" id="v-add">
+<h2>Добавить слово</h2>
+<div class="panel"><form id="f">
+<div><label for="da">Датское слово</label><input id="da" autocomplete="off" required placeholder="например: cykel"></div>
+<div><label for="ru">Перевод на русский</label><input id="ru" autocomplete="off" placeholder="велосипед"></div>
+<button class="btn" type="submit">Сохранить</button>
+</form></div>
+<p class="note" id="msg"></p>
+</section>
+
+<section class="view" id="v-words">
+<h2>Учить слова</h2>
+<div class="seg" id="dirs"><button class="on" data-d="da">Dansk → Русский</button><button data-d="ru">Русский → Dansk</button></div>
+<div class="top"><span id="prog"></span><button class="btn g" id="rst">Заново</button></div>
+<div class="panel" id="tbl"></div>
+<div class="pager"><span>Выученные слова не повторяются</span><button class="btn g" id="next">Следующие слова →</button></div>
+</section>
+
+<section class="view" id="v-cards">
+<h2>Карточки</h2>
+<div class="count" id="cnt"></div>
+<div class="scene"><div class="flip" id="flip">
+<div class="face"><div class="w" id="cd"></div><small>нажми, чтобы увидеть перевод</small></div>
+<div class="face back"><div class="w" id="cr"></div><small id="cd2"></small></div>
+</div></div>
+<div class="acts">
+<button class="btn g" id="say">🔊 Озвучить</button>
+<button class="btn" id="nx">Дальше →</button>
+</div>
+</section>
+</main>
+
+<script>
+var BASE=[["hej","привет"],["tak","спасибо"],["undskyld","извините"],["ja","да"],["nej","нет"],["vand","вода"],["brød","хлеб"],["kaffe","кофе"],["mælk","молоко"],["hus","дом"],["by","город"],["vej","дорога"],["bog","книга"],["ven","друг"],["familie","семья"],["mor","мама"],["far","папа"],["barn","ребёнок"],["kærlighed","любовь"],["tid","время"],["dag","день"],["nat","ночь"],["god","хороший"],["stor","большой"],["lille","маленький"]];
+/* ===== НАСТРОЙКА: адрес вашего бэкенда (без / на конце) ===== */
+var API_URL="https://YOUR-BACKEND-URL";
+var START_MIN=25; /* стартовые слова показываются, пока в базе меньше стольких слов */
+var useApi=API_URL.indexOf("YOUR-")<0;
+var remote=[],apiErr="";
+var mine=[];
+try{mine=JSON.parse(localStorage.getItem("dansknu-words")||"[]")}catch(e){}
+function all(){var ex=useApi?remote:mine;if(useApi&&ex.length>=START_MIN)return ex;
+var seen={};ex.forEach(function(w){seen[w[0]]=1});return BASE.filter(function(b){return !seen[b[0]]}).concat(ex)}
+function dw(p){return(p[2]?p[2]+" ":"")+p[0]}
+function match(v,p,t){var f;if(t===0){f=fold(v,"da");return f===fold(p[0],"da")||f===fold(dw(p),"da")}
+f=fold(v,"ru");return f===fold(p[1],"ru")||p[1].split(/[,;\/]/).some(function(x){return x.trim()&&f===fold(x,"ru")})}
+function $(i){return document.getElementById(i)}
+
+/* Копенгаген: Нюхавн */
+(function(){
+var s='<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb2d6"/><stop offset="1" stop-color="#f6e3c8"/></linearGradient><linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d7f9e"/><stop offset="1" stop-color="#2b536e"/></linearGradient></defs>';
+s+='<rect width="400" height="300" fill="url(#sk)"/><circle cx="320" cy="70" r="26" fill="#fff6d8" opacity=".9"/>';
+s+='<rect y="215" width="400" height="85" fill="url(#wt)"/>';
+var c=["#c8102e","#f2b134","#3f7cac","#e8dcc8","#d9643a","#6aa579","#f4c7c3","#e3a72f","#7d9fbf"],x=-8,i=0;
+while(x<400){var w=44+(i*13%18),h=88+(i*29%46),y=215-h,col=c[i%c.length];
+s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+col+'"/>';
+s+='<path d="M'+(x-2)+' '+y+' L'+(x+w/2)+' '+(y-20)+' L'+(x+w+2)+' '+y+'Z" fill="#3a3a44"/>';
+for(var r=0;r<Math.floor(h/30);r++)for(var k=0;k<2;k++)s+='<rect x="'+(x+8+k*(w/2-2))+'" y="'+(y+10+r*28)+'" width="'+(w/2-12)+'" height="16" rx="2" fill="#fdf3d0" opacity=".9"/>';
+x+=w;i++}
+s+='<rect y="215" width="400" height="5" fill="#1d3b4f" opacity=".35"/>';
+for(var b=0;b<3;b++){var bx=40+b*130;s+='<path d="M'+bx+' 248 h70 l-10 14 h-50z" fill="#f5f1ea"/><rect x="'+(bx+34)+'" y="222" width="2.5" height="26" fill="#f5f1ea"/><path d="M'+(bx+37)+' 224 l22 20 h-22z" fill="#c8102e"/>'}
+s+='<rect width="400" height="300" fill="#000" opacity=".12"/>';
+$("art").innerHTML=s})();
+
+/* маршруты */
+var vs=["home","add","words","cards"];
+function route(){var h=(location.hash||"#home").slice(1);if(vs.indexOf(h)<0)h="home";
+vs.forEach(function(v){$("v-"+v).classList.toggle("on",v===h)});
+document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.dataset.v===h)});
+if(h==="words"){build();renderTable()}if(h==="cards")showCard();window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);
+
+/* озвучка */
+function speak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang="da-DK";u.rate=.85;
+var v=speechSynthesis.getVoices().filter(function(x){return x.lang.indexOf("da")===0})[0];if(v)u.voice=v;
+speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* таблица */
+var page=0;
+var dir="da",done={},list=[];
+try{done=JSON.parse(localStorage.getItem("dansknu-done")||"{}")}catch(e){}
+function key(p){return dir+":"+p[0]}
+function save(){try{localStorage.setItem("dansknu-done",JSON.stringify(done))}catch(e){}}
+function build(){list=[];all().forEach(function(p,i){if(!done[key(p)]&&list.length<25)list.push(i)})}
+function fold(t,L){t=t.toLowerCase().trim().replace(/\s+/g," ");if(L==="ru")return t.replace(/ё/g,"е");return t.replace(/æ/g,"ae").replace(/ø/g,"oe").replace(/å/g,"aa")}
+function prog(){var a=all(),c=a.filter(function(p){return done[key(p)]}).length;$("prog").textContent="Выучено: "+c+" из "+a.length+(apiErr?" · "+apiErr:"")}
+function renderTable(){var a=all();
+var q=dir==="da"?0:1,t=1-q;
+var h='<div class="row h"><div>'+(dir==="da"?"Dansk":"Русский")+'</div><div>'+(dir==="da"?"Напиши по-русски":"Skriv på dansk")+'</div><div></div></div>';
+list.forEach(function(g){var p=a[g],ok=done[key(p)];
+h+='<div class="row'+(ok?' ok':'')+'"><div class="da">'+esc(q===0?dw(p):p[1])+'</div><input data-i="'+g+'" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="…"'+(ok?' value="'+esc(t===0?dw(p):p[1])+'" disabled':'')+'><button class="sp" data-i="'+g+'" aria-label="Озвучить"'+((dir==="da"||ok)?'':' disabled')+'>🔊</button></div>'});
+if(!list.length)h='<div class="row" style="grid-template-columns:1fr"><div>🎉 Все слова в этом направлении выучены. Нажми «Заново», чтобы повторить, или добавь новые слова.</div></div>';
+$("tbl").innerHTML=h;prog()}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var AC;
+function unlock(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}}
+function bell(){try{unlock();var n=AC.currentTime;[[1320,.35],[1980,.18],[2640,.1]].forEach(function(f){var o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f[0];g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(f[1],n+.01);g.gain.exponentialRampToValueAtTime(.001,n+1.5);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+1.5)})}catch(e){}}
+function check(el,enter){var g=+el.dataset.i,p=all()[g],q=dir==="da"?0:1,t=1-q,L=dir==="da"?"ru":"da";
+if(!el.value.trim())return;
+if(match(el.value,p,t)){done[key(p)]=1;save();el.value=t===0?dw(p):p[1];el.disabled=true;
+var row=el.closest(".row");row.classList.add("ok");row.querySelector(".sp").disabled=false;
+bell();if(dir==="ru")speak(dw(p));prog();
+var nx=row.nextElementSibling;while(nx&&!nx.querySelector("input:not(:disabled)"))nx=nx.nextElementSibling;
+if(nx)nx.querySelector("input").focus()}
+else if(enter){el.classList.add("bad");setTimeout(function(){el.classList.remove("bad")},400)}}
+$("tbl").addEventListener("focusin",unlock);
+$("tbl").addEventListener("input",function(e){if(e.target.tagName==="INPUT")check(e.target,false)});
+$("tbl").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName==="INPUT")check(e.target,true)});
+$("tbl").addEventListener("click",function(e){var b=e.target.closest(".sp");if(b&&!b.disabled)speak(dw(all()[+b.dataset.i]))});
+$("dirs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;dir=b.dataset.d;
+document.querySelectorAll("#dirs button").forEach(function(x){x.classList.toggle("on",x===b)});build();renderTable()});
+var rt;$("rst").onclick=function(){if(!rt){$("rst").textContent="Точно сбросить?";rt=setTimeout(function(){rt=0;$("rst").textContent="Заново"},3000);return}
+clearTimeout(rt);rt=0;$("rst").textContent="Заново";
+Object.keys(done).forEach(function(k){if(k.indexOf(dir+":")===0)delete done[k]});save();build();renderTable()};
+$("next").onclick=function(){build();renderTable();window.scrollTo(0,0)};
+
+/* добавление */
+$("f").addEventListener("submit",function(e){e.preventDefault();
+var d=$("da").value.trim(),r=$("ru").value.trim();if(!d)return;
+if(useApi){addRemote(d);return}
+if(!r)return;
+mine.push([d,r]);
+try{localStorage.setItem("dansknu-words",JSON.stringify(mine))}catch(x){}
+$("msg").textContent="Добавлено: "+d+" — "+r+". Всего слов: "+all().length+".";
+$("f").reset();$("da").focus()});
+
+function addRemote(d){var b=$("f").querySelector("button");b.disabled=true;$("msg").textContent="Ищу перевод…";
+fetch(API_URL+"/words/?word="+encodeURIComponent(d),{method:"POST"})
+.then(function(r){return r.text().then(function(t){var j={};try{j=JSON.parse(t)}catch(e){}return{s:r.status,ok:r.ok,j:j}})})
+.then(function(x){
+if(!x.ok){$("msg").textContent=x.s===400?"Это слово уже есть в словаре.":(x.s===404&&typeof x.j.detail==="string"?x.j.detail:"Сервер не смог добавить слово (код "+x.s+").");return}
+var w=x.j,p=[w.words,w.translation_ru,w.article||""];remote.push(p);deck=[];
+$("msg").textContent="Добавлено: "+dw(p)+" — "+p[1]+". Всего слов: "+all().length+".";$("f").reset();$("da").focus()})
+.catch(function(){$("msg").textContent="Нет связи с сервером. Проверь API_URL и что бэкенд запущен."})
+.then(function(){b.disabled=false})}
+function loadWords(){if(!useApi)return;
+fetch(API_URL+"/words/").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+remote=d.map(function(w){return[w.words,w.translation_ru,w.article||""]});apiErr="";deck=[];
+var ae=document.activeElement;if(!(ae&&ae.closest&&ae.closest("#tbl")))route()}).catch(function(){apiErr="офлайн";prog()})}
+if(useApi){$("ru").parentNode.style.display="none";$("da").placeholder="например: cykel";
+$("msg").textContent="Перевод и артикль (en/et) определятся автоматически."}
+
+/* карточки */
+var deck=[],ci=0;
+function shuffle(){deck=all().slice();for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=deck[i];deck[i]=deck[j];deck[j]=t}ci=0}
+function showCard(){if(!deck.length||ci>=deck.length)shuffle();var p=deck[ci];
+$("flip").classList.remove("on");
+$("cd").textContent=dw(p);$("cr").textContent=p[1];$("cd2").textContent=dw(p);
+$("cnt").textContent="Слово "+(ci+1)+" из "+deck.length}
+$("flip").onclick=function(){this.classList.toggle("on")};
+$("nx").onclick=function(){ci++;showCard()};
+$("say").onclick=function(){speak(dw(deck[ci]))};
+
+route();
+loadWords();
+</script>
+</body>
+</html>
