@@ -127,12 +127,12 @@ input:focus{outline:2px solid var(--red);outline-offset:1px}
 var BASE=[["hej","привет"],["tak","спасибо"],["undskyld","извините"],["ja","да"],["nej","нет"],["vand","вода"],["brød","хлеб"],["kaffe","кофе"],["mælk","молоко"],["hus","дом"],["by","город"],["vej","дорога"],["bog","книга"],["ven","друг"],["familie","семья"],["mor","мама"],["far","папа"],["barn","ребёнок"],["kærlighed","любовь"],["tid","время"],["dag","день"],["nat","ночь"],["god","хороший"],["stor","большой"],["lille","маленький"]];
 /* ===== НАСТРОЙКА: адрес вашего бэкенда (без / на конце) ===== */
 var API_URL="https://dansk-ordbog.onrender.com";
-var START_MIN=25; /* стартовые слова показываются, пока в базе меньше стольких слов */
 var useApi=API_URL.indexOf("YOUR-")<0;
 var remote=[],apiErr="";
 var mine=[];
 try{mine=JSON.parse(localStorage.getItem("dansknu-words")||"[]")}catch(e){}
-function all(){var ex=useApi?remote:mine;if(useApi&&ex.length>=START_MIN)return ex;
+function all(){if(useApi)return remote; /* только слова из базы */
+var ex=mine;
 var seen={};ex.forEach(function(w){seen[w[0]]=1});return BASE.filter(function(b){return !seen[b[0]]}).concat(ex)}
 function dw(p){return(p[2]?p[2]+" ":"")+p[0]}
 function match(v,p,t){var f;if(t===0){f=fold(v,"da");return f===fold(p[0],"da")||f===fold(dw(p),"da")}
@@ -182,7 +182,8 @@ var q=dir==="da"?0:1,t=1-q;
 var h='<div class="row h"><div>'+(dir==="da"?"Dansk":"Русский")+'</div><div>'+(dir==="da"?"Напиши по-русски":"Skriv på dansk")+'</div><div></div></div>';
 list.forEach(function(g){var p=a[g],ok=done[key(p)];
 h+='<div class="row'+(ok?' ok':'')+'"><div class="da">'+esc(q===0?dw(p):p[1])+'</div><input data-i="'+g+'" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="…"'+(ok?' value="'+esc(t===0?dw(p):p[1])+'" disabled':'')+'><button class="sp" data-i="'+g+'" aria-label="Озвучить"'+((dir==="da"||ok)?'':' disabled')+'>🔊</button></div>'});
-if(!list.length)h='<div class="row" style="grid-template-columns:1fr"><div>🎉 Все слова в этом направлении выучены. Нажми «Заново», чтобы повторить, или добавь новые слова.</div></div>';
+if(!all().length)h='<div class="row" style="grid-template-columns:1fr"><div>'+(useApi&&apiErr?'Не удалось загрузить слова с сервера. Попробуй обновить страницу через минуту.':'В базе пока нет слов. Добавь первое слово на вкладке «Добавить слово».')+'</div></div>';
+else if(!list.length)h='<div class="row" style="grid-template-columns:1fr"><div>🎉 Все слова в этом направлении выучены. Нажми «Заново», чтобы повторить, или добавь новые слова.</div></div>';
 $("tbl").innerHTML=h;prog()}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var AC;
@@ -236,13 +237,15 @@ $("msg").textContent="Перевод и артикль (en/et) определя�
 /* карточки */
 var deck=[],ci=0;
 function shuffle(){deck=all().slice();for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=deck[i];deck[i]=deck[j];deck[j]=t}ci=0}
-function showCard(){if(!deck.length||ci>=deck.length)shuffle();var p=deck[ci];
+function showCard(){if(!deck.length||ci>=deck.length)shuffle();
+if(!deck.length){$("cd").textContent="Нет слов";$("cr").textContent="";$("cd2").textContent="";$("cnt").textContent="Добавь слова на вкладке «Добавить слово»";return}
+var p=deck[ci];
 $("flip").classList.remove("on");
 $("cd").textContent=dw(p);$("cr").textContent=p[1];$("cd2").textContent=dw(p);
 $("cnt").textContent="Слово "+(ci+1)+" из "+deck.length}
 $("flip").onclick=function(){this.classList.toggle("on")};
 $("nx").onclick=function(){ci++;showCard()};
-$("say").onclick=function(){speak(dw(deck[ci]))};
+$("say").onclick=function(){if(deck[ci])speak(dw(deck[ci]))};
 
 route();
 loadWords();
