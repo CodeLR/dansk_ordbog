@@ -1,4 +1,9 @@
+import os
 import httpx
+
+class TranslationError(Exception):
+    """Переводчик недоступен или исчерпан лимит."""
+
 
 async def translate_word(word: str) -> str:
     url = "https://api.mymemory.translated.net/get"
@@ -7,16 +12,28 @@ async def translate_word(word: str) -> str:
         "q": word,
         "langpair": "da|ru",
     }
+    # Если задан email, MyMemory даёт намного больший дневной лимит
+    email = os.getenv("MYMEMORY_EMAIL")
+    if email:
+        params["de"] = email
 
-    async with httpx.AsyncClient(timeout=15) as client:
-        response = await client.get(url, params=params)
-        response.raise_for_status()
-        data = response.json()
+    try:
+        async with httpx.AsyncClient(timeout=15) as client:
+            response = await client.get(url, params=params)
+            response.raise_for_status()
+            data = response.json()
+    except (httpx.HTTPError, ValueError) as e:
+        raise TranslationError(
+            "Переводчик временно недоступен или исчерпан дневной лимит. Попробуй позже."
+        ) from e
 
-    if data.get("responseStatus") != 200:
-        raise ValueError(f"Ошибка перевода: {data}")
+    text = (data.get("responseData") or {}).get("translatedText") or ""
+    if str(data.get("responseStatus")) != "200" or "MYMEMORY WARNING" in text.upper():
+        raise TranslationError(
+            "Переводчик временно недоступен или исчерпан дневной лимит. Попробуй позже."
+        )
 
-    return data["responseData"]["translatedText"]
+    return text
 
 
 HEADERS = {
@@ -28,10 +45,16 @@ async def get_danish_article(word: str) -> str | None:
     url = url = "https://" + "ordnet.dk" + "/ddo/ordbog"
     params = {"query": clean_word}
 
-    async with httpx.AsyncClient(timeout=10.0, headers=HEADERS, follow_redirects=True) as client:
-        resp = await client.get(url, params=params)
-        if resp.status_code != 200:
-            return None
+    try:
+        async with httpx.AsyncClient(timeout=10.0, headers=HEADERS, follow_redirects=True) as client:
+            resp = await client.get(url, params=params)
+    except httpx.HTTPError:
+        return None  # артикль не нашли, но слово всё равно можно сохранить
+
+    if resp.status_code != 200:
+        return None
+
+    if True:
 
         html = resp.text
 

@@ -221,7 +221,7 @@ function addRemote(d){var b=$("f").querySelector("button");b.disabled=true;$("ms
 fetch(API_URL+"/words/?word="+encodeURIComponent(d),{method:"POST"})
 .then(function(r){return r.text().then(function(t){var j={};try{j=JSON.parse(t)}catch(e){}return{s:r.status,ok:r.ok,j:j}})})
 .then(function(x){
-if(!x.ok){$("msg").textContent=x.s===400?"Это слово уже есть в словаре.":(x.s===404&&typeof x.j.detail==="string"?x.j.detail:"Сервер не смог добавить слово (код "+x.s+").");return}
+if(!x.ok){$("msg").textContent=x.s===400?"Это слово уже есть в словаре.":((x.s===404||x.s===503)&&typeof x.j.detail==="string"?x.j.detail:"Сервер не смог добавить слово (код "+x.s+").");return}
 var w=x.j,p=[w.words,w.translation_ru,w.article||""];remote.push(p);deck=[];
 $("msg").textContent="Добавлено: "+dw(p)+" — "+p[1]+". Всего слов: "+all().length+".";$("f").reset();$("da").focus()})
 .catch(function(){$("msg").textContent="Нет связи с сервером. Проверь API_URL и что бэкенд запущен."})
