@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>DanskNu</title>
+  <!-- Favicon -->
+<link rel="icon" type="image/png" href="image/favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#faf8f5;--card:#fff;--ink:#1d2430;--mute:#6b7280;--red:#c8102e;--line:#e8e3dc;--soft:#f3efe9;
@@ -12,7 +14,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar{max-width:760px;margin:auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .logo{font-weight:800;font-size:20px;letter-spacing:-.5px;color:var(--ink);text-decoration:none}
 .logo b{color:var(--red)}
@@ -70,13 +72,13 @@ input:focus{outline:2px solid var(--red);outline-offset:1px}
 </style>
 </head>
 <body>
-<header><div class="bar">
+<><div class="bar">
 <a class="logo" href="#home">Dansk<b>Nu</b></a>
 <nav>
 <a href="#add" data-v="add">Добавить слово</a>
 <a href="#words" data-v="words">Учить слова</a>
 <a href="#cards" data-v="cards">Карточки</a>
-</nav></div></header>
+</nav></div></>
 
 <main>
 <section class="view" id="v-home">
