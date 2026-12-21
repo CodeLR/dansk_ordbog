@@ -22,6 +22,9 @@ async def translate_word(word: str) -> str:
     try:
         async with httpx.AsyncClient(timeout=15) as client:
             response = await client.get(url, params=params)
+            if response.status_code == 429:
+                logger.error("MyMemory 429 response: %s", response.text)
+
             response.raise_for_status()
             data = response.json()
 
