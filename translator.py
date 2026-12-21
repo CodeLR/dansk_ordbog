@@ -1,6 +1,8 @@
 import os
 import httpx
+import logging
 
+logger = logging.getLogger(__name__)
 class TranslationError(Exception):
     """Переводчик недоступен или исчерпан лимит."""
 
@@ -12,7 +14,7 @@ async def translate_word(word: str) -> str:
         "q": word,
         "langpair": "da|ru",
     }
-    # Если задан email, MyMemory даёт намного больший дневной лимит
+
     email = os.getenv("MYMEMORY_EMAIL")
     if email:
         params["de"] = email
@@ -22,19 +24,34 @@ async def translate_word(word: str) -> str:
             response = await client.get(url, params=params)
             response.raise_for_status()
             data = response.json()
-    except (httpx.HTTPError, ValueError) as e:
-        raise TranslationError(
-            "Переводчик временно недоступен или исчерпан дневной лимит. Попробуй позже."
-        ) from e
 
-    text = (data.get("responseData") or {}).get("translatedText") or ""
-    if str(data.get("responseStatus")) != "200" or "MYMEMORY WARNING" in text.upper():
+    except (httpx.HTTPError, ValueError):
+        logger.exception("MyMemory request failed")
         raise TranslationError(
-            "Переводчик временно недоступен или исчерпан дневной лимит. Попробуй позже."
+            "Переводчик временно недоступен. Попробуй позже."
         )
 
-    return text
+    text = (data.get("responseData") or {}).get("translatedText") or ""
 
+    if (
+        str(data.get("responseStatus")) != "200"
+        or "MYMEMORY WARNING" in text.upper()
+        or not text.strip()
+    ):
+        logger.error(
+            "MyMemory API error: status=%s, quotaFinished=%s, details=%s",
+            data.get("responseStatus"),
+            data.get("quotaFinished"),
+            data.get("responseDetails"),
+        )
+
+        raise TranslationError(
+            "Переводчик временно недоступен или исчерпан дневной лимит."
+        )
+
+    logger.info("MyMemory translation successful")
+
+    return text
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
