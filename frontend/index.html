@@ -166,10 +166,39 @@ if(h==="words"){build();renderTable()}if(h==="cards")showCard();window.scrollTo(
 window.addEventListener("hashchange",route);
 
 /* озвучка */
-function speak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang="da-DK";u.rate=.85;
-var v=speechSynthesis.getVoices().filter(function(x){return x.lang.indexOf("da")===0})[0];if(v)u.voice=v;
-speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+var currentAudio = null;
 
+async function speak(t) {
+    try {
+        if (currentAudio) {
+            currentAudio.pause();
+            currentAudio = null;
+        }
+
+        var response = await fetch(
+            API_URL + "/tts/?text=" + encodeURIComponent(t)
+        );
+
+        if (!response.ok) {
+            throw new Error("Ошибка озвучки: " + response.status);
+        }
+
+        var audioBlob = await response.blob();
+        var audioUrl = URL.createObjectURL(audioBlob);
+
+        currentAudio = new Audio(audioUrl);
+
+        currentAudio.onended = function() {
+            URL.revokeObjectURL(audioUrl);
+            currentAudio = null;
+        };
+
+        await currentAudio.play();
+
+    } catch (e) {
+        console.error("Ошибка ElevenLabs:", e);
+    }
+}
 /* таблица */
 var page=0;
 var dir="da",done={},list=[];
