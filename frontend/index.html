@@ -108,7 +108,11 @@ input:focus{outline:2px solid var(--red);outline-offset:1px}
 <div class="seg" id="dirs"><button class="on" data-d="da">Dansk → Русский</button><button data-d="ru">Русский → Dansk</button></div>
 <div class="top"><span id="prog"></span><button class="btn g" id="rst">Заново</button></div>
 <div class="panel" id="tbl"></div>
-<div class="pager"><span>Выученные слова не повторяются</span><button class="btn g" id="next">Следующие слова →</button></div>
+<div class="pager">
+  <button class="btn g" id="prev">← Назад</button>
+  <span id="pageInfo"></span>
+  <button class="btn g" id="next">Вперёд →</button>
+</div>
 </section>
 
 <section class="view" id="v-cards">
@@ -201,11 +205,20 @@ async function speak(t) {
 }
 /* таблица */
 var page=0;
+var PAGE_SIZE=25;
 var dir="da",done={},list=[];
 try{done=JSON.parse(localStorage.getItem("dansknu-done")||"{}")}catch(e){}
 function key(p){return dir+":"+p[0]}
 function save(){try{localStorage.setItem("dansknu-done",JSON.stringify(done))}catch(e){}}
-function build(){list=[];all().forEach(function(p,i){if(!done[key(p)]&&list.length<25)list.push(i)})}
+function build(){
+    list=[];
+    var a=all();
+    var start=page*PAGE_SIZE;
+
+    for(var i=start;i<Math.min(start+PAGE_SIZE,a.length);i++){
+        list.push(i);
+    }
+}
 function fold(t,L){t=t.toLowerCase().trim().replace(/\s+/g," ");if(L==="ru")return t.replace(/ё/g,"е");return t.replace(/æ/g,"ae").replace(/ø/g,"oe").replace(/å/g,"aa")}
 function prog(){var a=all(),c=a.filter(function(p){return done[key(p)]}).length;$("prog").textContent="Выучено: "+c+" из "+a.length+(apiErr?" · "+apiErr:"")}
 function renderTable(){var a=all();
@@ -232,12 +245,32 @@ $("tbl").addEventListener("focusin",unlock);
 $("tbl").addEventListener("input",function(e){if(e.target.tagName==="INPUT")check(e.target,false)});
 $("tbl").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName==="INPUT")check(e.target,true)});
 $("tbl").addEventListener("click",function(e){var b=e.target.closest(".sp");if(b&&!b.disabled)speak(dw(all()[+b.dataset.i]))});
-$("dirs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;dir=b.dataset.d;
+$("dirs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;dir=b.dataset.d;page=0;
 document.querySelectorAll("#dirs button").forEach(function(x){x.classList.toggle("on",x===b)});build();renderTable()});
 var rt;$("rst").onclick=function(){if(!rt){$("rst").textContent="Точно сбросить?";rt=setTimeout(function(){rt=0;$("rst").textContent="Заново"},3000);return}
 clearTimeout(rt);rt=0;$("rst").textContent="Заново";
-Object.keys(done).forEach(function(k){if(k.indexOf(dir+":")===0)delete done[k]});save();build();renderTable()};
-$("next").onclick=function(){build();renderTable();window.scrollTo(0,0)};
+Object.keys(done).forEach(function(k){if(k.indexOf(dir+":")===0)delete done[k]});
+page=0;
+save();
+build();
+renderTable()};
+$("prev").onclick=function(){
+    if(page>0){
+        page--;
+        build();
+        renderTable();
+        window.scrollTo(0,0);
+    }
+};
+
+$("next").onclick=function(){
+    if((page+1)*PAGE_SIZE<all().length){
+        page++;
+        build();
+        renderTable();
+        window.scrollTo(0,0);
+    }
+};
 
 /* добавление */
 $("f").addEventListener("submit",function(e){e.preventDefault();
