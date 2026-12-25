@@ -1,68 +1,68 @@
 import os
 import httpx
 import logging
+from dotenv import load_dotenv
 
+load_dotenv()
 logger = logging.getLogger(__name__)
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0"
+}
+
 class TranslationError(Exception):
     """Переводчик недоступен или исчерпан лимит."""
 
 
-async def translate_word(word: str) -> str:
-    url = "https://api.mymemory.translated.net/get"
 
-    params = {
-        "q": word,
-        "langpair": "da|ru",
+async def translate_word(word: str) -> str:
+    auth_key = os.getenv("DEEPL_AUTH_KEY")
+
+    if not auth_key:
+        raise TranslationError("Не найден ключ DeepL API.")
+
+    url = "https://api-free.deepl.com/v2/translate"
+
+    headers = {
+        "Authorization": f"DeepL-Auth-Key {auth_key}"
     }
 
-    email = os.getenv("MYMEMORY_EMAIL")
-    if email:
-        params["de"] = email
+    payload = {
+        "text": [word],
+        "source_lang": "DA",
+        "target_lang": "RU"
+    }
 
     try:
-        async with httpx.AsyncClient(timeout=15) as client:
-            response = await client.get(url, params=params)
-            if response.status_code == 429:
-                logger.error("MyMemory 429 response: %s", response.text)
-
+        async with httpx.AsyncClient(timeout=20) as client:
+            response = await client.post(
+                url,
+                headers=headers,
+                json=payload
+            )
             response.raise_for_status()
             data = response.json()
 
-    except (httpx.HTTPError, ValueError):
-        logger.exception("MyMemory request failed")
+        translation = data["translations"][0]["text"]
+
+        if not translation.strip():
+            raise TranslationError("DeepL вернул пустой перевод.")
+
+        return translation.strip()
+
+    except TranslationError:
+        raise
+
+    except (httpx.HTTPError, ValueError, KeyError, IndexError) as e:
+        logger.exception("DeepL translation failed")
         raise TranslationError(
-            "Переводчик временно недоступен. Попробуй позже."
-        )
+            "Переводчик DeepL временно недоступен."
+        ) from e
 
-    text = (data.get("responseData") or {}).get("translatedText") or ""
-
-    if (
-        str(data.get("responseStatus")) != "200"
-        or "MYMEMORY WARNING" in text.upper()
-        or not text.strip()
-    ):
-        logger.error(
-            "MyMemory API error: status=%s, quotaFinished=%s, details=%s",
-            data.get("responseStatus"),
-            data.get("quotaFinished"),
-            data.get("responseDetails"),
-        )
-
-        raise TranslationError(
-            "Переводчик временно недоступен или исчерпан дневной лимит."
-        )
-
-    logger.info("MyMemory translation successful")
-
-    return text
-
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
-}
 
 async def get_danish_article(word: str) -> str | None:
     clean_word = word.strip().lower()
-    url = url = "https://" + "ordnet.dk" + "/ddo/ordbog"
+    url = "https://ordnet.dk/ddo/ordbog"
     params = {"query": clean_word}
 
     try:
@@ -74,23 +74,23 @@ async def get_danish_article(word: str) -> str | None:
     if resp.status_code != 200:
         return None
 
-    if True:
+  
 
-        html = resp.text
+    html = resp.text
 
-        # Проверяем, что открылась именно статья для этого слова, а не страница "слово не найдено"
-        if "intetkøn" in html and "fælleskøn" not in html:
-            return "et"
-        if "fælleskøn" in html and "intetkøn" not in html:
-            return "en"
+    # Проверяем, что открылась именно статья для этого слова, а не страница "слово не найдено"
+    if "intetkøn" in html and "fælleskøn" not in html:
+        return "et"
+    if "fælleskøn" in html and "intetkøn" not in html:
+        return "en"
 
-        # Если на странице встречаются оба слова (например, в омонимах), берём первый встретившийся род основной статьи
-        idx_et = html.find("substantiv, intetkøn")
-        idx_en = html.find("substantiv, fælleskøn")
+    # Если на странице встречаются оба слова (например, в омонимах), берём первый встретившийся род основной статьи
+    idx_et = html.find("substantiv, intetkøn")
+    idx_en = html.find("substantiv, fælleskøn")
 
-        if idx_et != -1 and (idx_en == -1 or idx_et < idx_en):
-            return "et"
-        if idx_en != -1 and (idx_et == -1 or idx_en < idx_et):
-            return "en"
+    if idx_et != -1 and (idx_en == -1 or idx_et < idx_en):
+        return "et"
+    if idx_en != -1 and (idx_et == -1 or idx_en < idx_et):
+        return "en"
 
     return None
