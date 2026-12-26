@@ -1,51 +1,53 @@
-🇩🇰 Dansk Ordbog — Danish–Russian Dictionary
+# 🇩🇰 Dansk Ordbog — Danish–Russian Dictionary
 
-""Python" (https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)" (https://www.python.org/)
-""FastAPI" (https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi)" (https://fastapi.tiangolo.com/)
-""PostgreSQL" (https://img.shields.io/badge/Database-PostgreSQL-4169E1?logo=postgresql)" (https://www.postgresql.org/)
-""License" (https://img.shields.io/badge/License-MIT-green.svg)" (LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi)](https://fastapi.tiangolo.com/)
+[![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-4169E1?logo=postgresql)](https://www.postgresql.org/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-A Danish–Russian dictionary designed to make learning Danish easier.
+**A Danish–Russian dictionary designed to make learning Danish easier.**
 
-🌐 Live application: "danskordbog-frontend.vercel.app" (https://danskordbog-frontend.vercel.app/)
+🌐 **Live application:** [danskordbog-frontend.vercel.app](https://danskordbog-frontend.vercel.app/)
 
 ---
 
-🇬🇧 English
+## 🇬🇧 English
 
-About the Project
+### About the Project
 
-Dansk Ordbog is a Danish–Russian dictionary application created to help Russian-speaking users learn Danish and improve their vocabulary.
+**Dansk Ordbog** is a Danish–Russian dictionary application created to help Russian-speaking users learn Danish and improve their vocabulary.
 
 The project combines dictionary functionality with translation and speech-related services to make learning new Danish words more convenient.
 
 The application consists of a frontend and a Python-based backend connected to a database and external services.
 
-Features
+### Features
 
 - 🇩🇰 Danish–Russian dictionary.
 - 🔤 Word translation from Danish into Russian using DeepL API.
-- 📚 Danish word gender detection ("en" / "et") using Den Danske Ordbog (ordnet.dk).
+- 📚 Danish word gender detection (`en` / `et`) using Den Danske Ordbog (ordnet.dk).
 - 🔊 Text-to-speech functionality through ElevenLabs integration.
 - 🗄️ Database integration for storing and managing dictionary entries.
 - ⚡ REST API powered by FastAPI.
 - 🌐 Web-based frontend.
 
-Tech Stack
+### Tech Stack
 
-Technology| Purpose
-Python| Backend development
-FastAPI| REST API
-SQLAlchemy| Database ORM
-PostgreSQL| Database
-DeepL API| Danish–Russian translation
-ElevenLabs| Text-to-speech integration
-HTTPX| Asynchronous HTTP requests
-Pydantic| Data validation
-JavaScript / Frontend| User interface
+| Technology | Purpose |
+|---|---|
+| Python | Backend development |
+| FastAPI | REST API |
+| SQLAlchemy | Database ORM |
+| PostgreSQL | Database |
+| DeepL API | Danish–Russian translation |
+| ElevenLabs | Text-to-speech integration |
+| HTTPX | Asynchronous HTTP requests |
+| Pydantic | Data validation |
+| JavaScript / Frontend | User interface |
 
-Project Structure
+### Project Structure
 
+```text
 dansk_ordbog/
 │
 ├── frontend/          # Frontend application
@@ -63,62 +65,79 @@ dansk_ordbog/
 │
 ├── requirements.txt   # Python dependencies
 └── README.md
+```
 
-Getting Started
+### Getting Started
 
-1. Clone the repository
+#### 1. Clone the repository
 
+```bash
 git clone https://github.com/CodeLR/dansk_ordbog.git
 cd dansk_ordbog
+```
 
-2. Create a virtual environment
+#### 2. Create a virtual environment
 
+```bash
 python -m venv venv
+```
 
 Activate it:
 
-Windows:
-
+**Windows:**
+```bash
 venv\Scripts\activate
+```
 
-Linux / macOS:
-
+**Linux / macOS:**
+```bash
 source venv/bin/activate
+```
 
-3. Install dependencies
+#### 3. Install dependencies
 
+```bash
 pip install -r requirements.txt
+```
 
-4. Configure environment variables
+#### 4. Configure environment variables
 
-Create a ".env" file in the project root:
+Create a `.env` file in the project root:
 
+```env
 DATABASE_URL=your_database_connection_string
 DEEPL_AUTH_KEY=your_deepl_api_key
+```
 
 Make sure your database is configured and accessible.
 
 The application also uses ElevenLabs for speech-related functionality. Configure the corresponding API credentials according to the implementation in the TTS router.
 
-5. Run the backend
+#### 5. Run the backend
 
+```bash
 uvicorn main:app --reload
+```
 
 The API will be available at:
 
+```text
 http://127.0.0.1:8000
+```
 
 FastAPI interactive documentation:
 
+```text
 http://127.0.0.1:8000/docs
+```
 
-External Services
+### External Services
 
-- "DeepL API" (https://www.deepl.com/pro-api) — translation services.
-- "Den Danske Ordbog" (https://ordnet.dk/ddo) — Danish word information and grammatical gender.
-- "ElevenLabs" (https://elevenlabs.io/) — text-to-speech services.
+- [DeepL API](https://www.deepl.com/pro-api) — translation services.
+- [Den Danske Ordbog](https://ordnet.dk/ddo) — Danish word information and grammatical gender.
+- [ElevenLabs](https://elevenlabs.io/) — text-to-speech services.
 
-Contributing
+### Contributing
 
 Contributions are welcome!
 
@@ -129,49 +148,51 @@ If you have ideas for improvements, new features, or bug fixes:
 3. Make your changes.
 4. Submit a Pull Request.
 
-Author
+### Author
 
-CodeLR
+**CodeLR**
 
-GitHub: "@CodeLR" (https://github.com/CodeLR)
+GitHub: [@CodeLR](https://github.com/CodeLR)
 
 ---
 
-🇷🇺 Русский
+## 🇷🇺 Русский
 
-О проекте
+### О проекте
 
-Dansk Ordbog — это датско-русский словарь, созданный для русскоговорящих пользователей, которые изучают датский язык и хотят расширять свой словарный запас.
+**Dansk Ordbog** — это датско-русский словарь, созданный для русскоговорящих пользователей, которые изучают датский язык и хотят расширять свой словарный запас.
 
 Проект объединяет функциональность словаря, автоматический перевод и инструменты для работы с произношением, делая изучение новых датских слов более удобным.
 
 Приложение состоит из frontend и backend, написанного на Python, с подключением базы данных и внешних сервисов.
 
-Возможности
+### Возможности
 
 - 🇩🇰 Датско-русский словарь.
 - 🔤 Перевод слов с датского на русский с помощью DeepL API.
-- 📚 Определение грамматического рода датских существительных ("en" / "et") с использованием Den Danske Ordbog (ordnet.dk).
+- 📚 Определение грамматического рода датских существительных (`en` / `et`) с использованием Den Danske Ordbog (ordnet.dk).
 - 🔊 Функциональность преобразования текста в речь через ElevenLabs.
 - 🗄️ Подключение базы данных для хранения и управления словарными записями.
 - ⚡ REST API на базе FastAPI.
 - 🌐 Веб-интерфейс приложения.
 
-Используемые технологии
+### Используемые технологии
 
-Технология| Назначение
-Python| Backend-разработка
-FastAPI| REST API
-SQLAlchemy| Работа с базой данных
-PostgreSQL| База данных
-DeepL API| Перевод с датского на русский
-ElevenLabs| Преобразование текста в речь
-HTTPX| Асинхронные HTTP-запросы
-Pydantic| Валидация данных
-JavaScript / Frontend| Пользовательский интерфейс
+| Технология | Назначение |
+|---|---|
+| Python | Backend-разработка |
+| FastAPI | REST API |
+| SQLAlchemy | Работа с базой данных |
+| PostgreSQL | База данных |
+| DeepL API | Перевод с датского на русский |
+| ElevenLabs | Преобразование текста в речь |
+| HTTPX | Асинхронные HTTP-запросы |
+| Pydantic | Валидация данных |
+| JavaScript / Frontend | Пользовательский интерфейс |
 
-Структура проекта
+### Структура проекта
 
+```text
 dansk_ordbog/
 │
 ├── frontend/          # Frontend приложения
@@ -189,62 +210,79 @@ dansk_ordbog/
 │
 ├── requirements.txt   # Python-зависимости
 └── README.md
+```
 
-Установка и запуск
+### Установка и запуск
 
-1. Клонирование репозитория
+#### 1. Клонирование репозитория
 
+```bash
 git clone https://github.com/CodeLR/dansk_ordbog.git
 cd dansk_ordbog
+```
 
-2. Создание виртуального окружения
+#### 2. Создание виртуального окружения
 
+```bash
 python -m venv venv
+```
 
 Активация:
 
-Windows:
-
+**Windows:**
+```bash
 venv\Scripts\activate
+```
 
-Linux / macOS:
-
+**Linux / macOS:**
+```bash
 source venv/bin/activate
+```
 
-3. Установка зависимостей
+#### 3. Установка зависимостей
 
+```bash
 pip install -r requirements.txt
+```
 
-4. Настройка переменных окружения
+#### 4. Настройка переменных окружения
 
-Создайте файл ".env" в корневой директории проекта:
+Создайте файл `.env` в корневой директории проекта:
 
+```env
 DATABASE_URL=your_database_connection_string
 DEEPL_AUTH_KEY=your_deepl_api_key
+```
 
 Убедитесь, что база данных настроена и доступна.
 
 Для работы функций озвучивания также необходимо настроить API-учётные данные ElevenLabs в соответствии с реализацией TTS-модуля.
 
-5. Запуск backend
+#### 5. Запуск backend
 
+```bash
 uvicorn main:app --reload
+```
 
 После запуска API будет доступен по адресу:
 
+```text
 http://127.0.0.1:8000
+```
 
 Документация API:
 
+```text
 http://127.0.0.1:8000/docs
+```
 
-Внешние сервисы
+### Внешние сервисы
 
-- "DeepL API" (https://www.deepl.com/pro-api) — сервис перевода.
-- "Den Danske Ordbog" (https://ordnet.dk/ddo) — датский словарь для получения информации о словах и их грамматическом роде.
-- "ElevenLabs" (https://elevenlabs.io/) — сервис синтеза речи.
+- [DeepL API](https://www.deepl.com/pro-api) — сервис перевода.
+- [Den Danske Ordbog](https://ordnet.dk/ddo) — датский словарь для получения информации о словах и их грамматическом роде.
+- [ElevenLabs](https://elevenlabs.io/) — сервис синтеза речи.
 
-Участие в разработке
+### Участие в разработке
 
 Будем рады предложениям по улучшению проекта!
 
@@ -255,12 +293,13 @@ http://127.0.0.1:8000/docs
 3. Внесите необходимые изменения.
 4. Отправьте Pull Request.
 
-Автор
+### Автор
 
-CodeLR
+**CodeLR**
 
-GitHub: "@CodeLR" (https://github.com/CodeLR)
+GitHub: [@CodeLR](https://github.com/CodeLR)
 
 ---
 
 ⭐ Если проект оказался полезным, поставьте звезду репозиторию!
+
